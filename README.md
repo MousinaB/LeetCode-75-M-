@@ -33,3 +33,36 @@ print(output)  # Output: apbqcr
 
 - **Time Complexity:** `O(max(len(word1), len(word2)))`  
 - **Space Complexity:** `O(n)` (where `n` is the total length of the final merged string)
+
+  
+  2. Using itertools.zip_longest()
+If the strings are of unequal lengths, zip_longest from itertools can handle the extra characters.
+
+```Python
+
+Copy code
+from itertools import zip_longest
+
+def merge_alternately(word1, word2):
+    merged = ''.join(a + b if b else a for a, b in zip_longest(word1, word2, fillvalue=''))
+    return merged
+```
+# Example
+print(merge_alternately("abc", "1234"))  # Output: "a1b2c34"
+3. Using a for loop
+Manually iterate through both strings and merge alternately.
+
+```Python
+
+Copy code
+def merge_alternately(word1, word2):
+    merged = []
+    min_len = min(len(word1), len(word2))
+    for i in range(min_len):
+        merged.append(word1[i])
+        merged.append(word2[i])
+    return ''.join(merged) + word1[min_len:] + word2[min_len:]
+```
+# Example
+print(merge_alternately("abc", "1234"))  # Output: "a1b2c34"
+
